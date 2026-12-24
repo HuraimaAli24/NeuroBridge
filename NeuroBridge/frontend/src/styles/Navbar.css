@@ -1,0 +1,157 @@
+
+.nb-header {
+  width: 100%;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nb-navbar {
+  max-width: 1400px;
+  min-height: 80px;
+  margin: 0 auto;
+  padding: 16px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.nb-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--primary);
+  font-size: 25px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nb-brand:hover {
+  color: var(--primary-dark);
+}
+
+.nb-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+}
+
+.nb-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin: 0 auto;
+}
+
+.nb-links a {
+  color: var(--text-secondary);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nb-links a:hover {
+  color: var(--primary);
+}
+
+.nb-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nb-signin {
+  color: var(--primary);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.nb-signin:hover {
+  color: var(--primary-dark);
+}
+
+.nb-get-started {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background-color: var(--primary);
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.nb-get-started:hover {
+  background-color: var(--primary-dark);
+  color: var(--white);
+}
+
+.nb-menu-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  color: var(--primary);
+  padding: 8px;
+}
+
+section[id] {
+  scroll-margin-top: 100px;
+}
+
+/* Responsive navigation */
+
+@media (max-width: 1100px) {
+  .nb-navbar {
+    padding: 16px 22px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .nb-brand {
+    font-size: 22px;
+  }
+
+  .nb-menu-toggle {
+    display: flex;
+    align-items: center;
+  }
+
+  .nb-navigation {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    padding: 20px 0;
+  }
+
+  .nb-navigation.is-open {
+    display: flex;
+  }
+
+  .nb-links {
+    flex-direction: column;
+    align-items: stretch;
+    margin: 0;
+    gap: 20px;
+  }
+
+  .nb-actions {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+}

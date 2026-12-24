@@ -1,0 +1,14 @@
+const router=require('express').Router();
+const {body}=require('express-validator');
+const {rateLimit}=require('express-rate-limit');
+const {validate}=require('../middleware/validate');
+const {protect}=require('../middleware/auth');
+const c=require('../controllers/authController');
+const limiter=rateLimit({windowMs:15*60*1000,limit:30,standardHeaders:'draft-7',legacyHeaders:false,message:{success:false,message:'Too many attempts. Try again later.'}});
+const email=()=>body('email').isString().bail().trim().isEmail().withMessage('Enter a valid email').bail().isLength({max:254}).customSanitizer(v=>v.toLowerCase());
+const password=(min)=>body('password').isString().bail().isLength({min}).withMessage('Password is too short').bail().custom(v=>Buffer.byteLength(v,'utf8')<=72).withMessage('Password must be at most 72 UTF-8 bytes');
+router.post('/register',limiter,body('name').isString().bail().trim().isLength({min:2,max:100}),email(),password(8),validate,c.register);
+router.post('/login',limiter,email(),password(1),validate,c.login);
+router.get('/me',protect,c.me);
+router.post('/logout',protect,c.logout);
+module.exports=router;

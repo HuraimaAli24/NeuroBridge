@@ -1,0 +1,20 @@
+const router=require('express').Router();
+const {protect}=require('../middleware/auth');
+const {Document,Transformation}=require('../models/definitions');
+const {bodyFields,validId}=require('../middleware/validate');
+const {fail}=require('../middleware/errors');
+const {transform}=require('../services/readingService');
+const c=require('../controllers/crudController')(Transformation,[]);
+router.use(protect);
+router.get('/',c.list);
+router.get('/:id',c.get);
+router.delete('/:id',c.remove);
+router.post('/',async(req,res)=>{
+  const {documentId,type}=bodyFields(req.body,['documentId','type']);
+  if(!['chunks','sentences','glossary'].includes(type))fail(400,'Select a valid transformation');
+  const doc=await Document.findOne({_id:validId(documentId),userId:req.user._id});
+  if(!doc)fail(404,'Document not found');
+  const result=await Transformation.create({userId:req.user._id,documentId:doc._id,type,result:transform(doc.content,type)});
+  res.status(201).json({success:true,data:result});
+});
+module.exports=router;
